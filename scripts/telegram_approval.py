@@ -80,6 +80,9 @@ def handle_updates():
     resp = tg_call(TOKEN, "getUpdates", {"offset": offset, "timeout": 0,
                                          "allowed_updates": '["callback_query","message"]'})
     updates = resp.get("result", [])
+    kinds = ["callback:" + u["callback_query"].get("data", "?") if "callback_query" in u
+             else ("message" if "message" in u else "other") for u in updates]
+    print(f"getUpdates offset={offset}: {len(updates)} update(s) {kinds}")
     if not updates:
         return 0
     by_id = {}
