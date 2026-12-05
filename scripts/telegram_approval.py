@@ -25,6 +25,13 @@ CHECKLIST = ("Approve dabane se pehle: poora video sound ke saath dekha? Facts, 
              "naam sahi? Music aur footage ka right hai? AI label lagega? Caption aur CTA sahi?")
 
 
+def _safe_send(text):
+    try:
+        tg_send(TOKEN, CHAT, text)
+    except Exception as exc:
+        print("message skipped:", exc)
+
+
 def raw_url(path):
     return f"https://raw.githubusercontent.com/{REPO}/main/{path}" if REPO else path
 
@@ -88,16 +95,19 @@ def handle_updates():
             sender_chat = str(m.get("chat", {}).get("id"))
             if text == "/id":
                 # Lets the owner read his own chat id; it only tells the sender his own id.
-                tg_send(TOKEN, sender_chat, f"Aapki chat id: {sender_chat}")
+                try:
+                    tg_send(TOKEN, sender_chat, f"Aapki chat id: {sender_chat}")
+                except Exception as exc:
+                    print("/id reply skipped:", exc)
                 continue
             if sender_chat != CHAT:
                 continue
             if text == "/stop":
                 (ROOT / "STOP").write_text("stopped from Telegram\n")
-                tg_send(TOKEN, CHAT, "STOP laga diya. Koi upload nahi hoga. /resume se wapas chalu.")
+                _safe_send("STOP laga diya. Koi upload nahi hoga. /resume se wapas chalu.")
             elif text == "/resume":
                 (ROOT / "STOP").unlink(missing_ok=True)
-                tg_send(TOKEN, CHAT, "STOP hata diya. Uploads phir se chalu.")
+                _safe_send("STOP hata diya. Uploads phir se chalu.")
             continue
         cb = u.get("callback_query")
         if not cb:
@@ -128,8 +138,16 @@ def handle_updates():
                     row["result"] = "rejected on telegram"
                     note = "Rejected"
                 dirty.add(csv_path)
-        tg_call(TOKEN, "answerCallbackQuery", {"callback_query_id": cb["id"], "text": note})
-        tg_send(TOKEN, CHAT, f"{rid}: {note}")
+        # Replies are best effort: an old button press can no longer be answered
+        # ("query is too old"), and that must never stop the approval from being saved.
+        try:
+            tg_call(TOKEN, "answerCallbackQuery", {"callback_query_id": cb["id"], "text": note})
+        except Exception as exc:
+            print("answerCallbackQuery skipped:", exc)
+        try:
+            tg_send(TOKEN, CHAT, f"{rid}: {note}")
+        except Exception as exc:
+            print("confirmation message skipped:", exc)
     for csv_path in dirty:
         write_rows(csv_path, by_id[csv_path])
     OFFSET_FILE.parent.mkdir(exist_ok=True)
