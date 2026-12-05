@@ -84,9 +84,14 @@ def handle_updates():
         offset = max(offset, u["update_id"] + 1)
         if "message" in u:
             m = u["message"]
-            if str(m.get("chat", {}).get("id")) != CHAT:
-                continue
             text = (m.get("text") or "").strip().lower()
+            sender_chat = str(m.get("chat", {}).get("id"))
+            if text == "/id":
+                # Lets the owner read his own chat id; it only tells the sender his own id.
+                tg_send(TOKEN, sender_chat, f"Aapki chat id: {sender_chat}")
+                continue
+            if sender_chat != CHAT:
+                continue
             if text == "/stop":
                 (ROOT / "STOP").write_text("stopped from Telegram\n")
                 tg_send(TOKEN, CHAT, "STOP laga diya. Koi upload nahi hoga. /resume se wapas chalu.")
