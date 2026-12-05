@@ -1,0 +1,12 @@
+id,platform,type,file,title,caption,date,time_ist,privacy,ai_generated,status,content_hash,result,notes
+V001,youtube,short,accounts/nitya-media-agency/videos/example.mp4,Example title,Example caption. WhatsApp +91 9189489088,2026-12-20,09:00,private,false,Template,,,"Template row: scripts ignore it. Copy it, change status to Draft to start approval."
+P01,instagram+facebook,image,Post/Post-01-6-Dec-Teaching-Mock-Tests.png,,(see Buffer),2026-12-06,09:00,,false,ScheduledInBuffer,,Scheduled in Buffer on 2026-12-05,Record only. Not handled by scripts.
+P02,instagram+facebook,image,Post/Post-02-7-Dec-NTPC-Pace-Check.png,,(see Buffer),2026-12-07,09:00,,false,ScheduledInBuffer,,Scheduled in Buffer on 2026-12-05,Record only. Not handled by scripts.
+P03,instagram+facebook,image,Post/Post-03-8-Dec-Typing-for-Institutes.png,,(see Buffer),2026-12-08,09:00,,false,ScheduledInBuffer,,Scheduled in Buffer on 2026-12-05,Record only. Not handled by scripts.
+P04,instagram+facebook,image,Post/Post-04-9-Dec-Free-Sample-Test.png,,(see Buffer),2026-12-09,09:00,,false,ScheduledInBuffer,,Scheduled in Buffer on 2026-12-05,Record only. Not handled by scripts.
+P05,instagram+facebook,image,Post/Post-05-10-Dec-Negative-Marking.png,,(see Buffer),2026-12-10,09:00,,false,ScheduledInBuffer,,Scheduled in Buffer on 2026-12-05,Record only. Not handled by scripts.
+P06,instagram+facebook,image,Post/Post-06-11-Dec-YouTube-Management.png,,(see Buffer),2026-12-11,09:00,,false,ScheduledInBuffer,,Scheduled in Buffer on 2026-12-05,Record only. Not handled by scripts.
+P07,instagram+facebook,image,Post/Post-07-12-Dec-Video-Editing.png,,(see Buffer),2026-12-12,09:00,,false,ScheduledInBuffer,,Scheduled in Buffer on 2026-12-05,Record only. Not handled by scripts.
+P08,instagram+facebook,image,Post/Post-08-13-Dec-NTPC-Marks-Pattern.png,,(see Buffer),2026-12-13,09:00,,false,ScheduledInBuffer,,Scheduled in Buffer on 2026-12-05,Record only. Not handled by scripts.
+P09,instagram+facebook,image,Post/Post-09-14-Dec-NTPC-Test-Pack.png,,(see Buffer),2026-12-14,09:00,,false,ScheduledInBuffer,,Scheduled in Buffer on 2026-12-05,Record only. Not handled by scripts.
+P10,instagram+facebook,image,Post/Post-10-15-Dec-Ask-Us.png,,(see Buffer),2026-12-15,09:00,,true,ScheduledInBuffer,,Scheduled in Buffer on 2026-12-05,Record only. Not handled by scripts.

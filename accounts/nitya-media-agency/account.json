@@ -1,0 +1,6 @@
+{
+  "name": "Nitya Media Agency",
+  "key": "NITYA",
+  "platforms": ["youtube"],
+  "notes": "Secrets for this account are named NITYA_YT_CLIENT_ID, NITYA_YT_CLIENT_SECRET, NITYA_YT_REFRESH_TOKEN"
+}
