@@ -1,2 +1,3 @@
 utc_time,account,id,platform,status,detail
 2026-12-05T20:59:50+00:00,nitya-media-agency,V002,youtube,error,"('invalid_client: The OAuth client was not found.', {'error': 'invalid_client', 'error_description': 'The OAuth client was not found.'})"
+2026-12-05T21:46:01+00:00,nitya-media-agency,V002,youtube,error,"('invalid_client: The OAuth client was not found.', {'error': 'invalid_client', 'error_description': 'The OAuth client was not found.'})"
